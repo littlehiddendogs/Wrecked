@@ -703,7 +703,7 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
+  m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
@@ -719,6 +719,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cc3eb14b50baf346b714b73707b534c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  playerController:
+    m_Name: Player Controller
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 15dba268-2468-4589-8278-4ec4e4a49b04
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  speed: 10
 --- !u!54 &1409853138
 Rigidbody:
   m_ObjectHideFlags: 0
