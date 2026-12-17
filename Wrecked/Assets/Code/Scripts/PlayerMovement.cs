@@ -4,23 +4,17 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    //private variables
     private Rigidbody rb;
 
-    public InputAction playerController;
+    private float movementX;
+    private float movementY;
+
+    //public variables
     public float speed = 0;
+    
 
-    Vector2 direction = Vector2.zero;
-
-    //private void OnEnable()
-    //{
-    //    playerController.Enable();
-    //}
-
-    //private void OnDisable()
-    //{
-    //    playerController.Disable();
-    //}
-
+ 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,20 +22,26 @@ public class PlayerMovement : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void Update()
+    void OnMove(InputValue movementValue)
     {
-       direction = playerController.ReadValue<Vector2>();
+        print("Move is called! (WASD pressed)");
+        Vector2 movementVector = movementValue.Get<Vector2>();
+
+        movementX = movementVector.x;
+        movementY = movementVector.y;
     }
 
-    void FixedUpdate()
+    // Update is called once per frame
+    void Update()
     {
         
     }
 
-    void OnMove(InputValue value)
+    void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(direction.x * speed, direction.y * speed);
-        print("Move is called! (WASD pressed)");
+        Vector3 movement = new Vector3(movementX, 0.0f, movementY);
+
+        rb.AddForce(movement * speed);
     }
+
 }
