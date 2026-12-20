@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
 
     //public variables
     public float speed = 0;
+    public float sensivity = 10;
     
 
  
@@ -37,15 +38,17 @@ public class PlayerMovement : MonoBehaviour
     void OnLook(InputValue lookValue)
     {
         print("look is called! (mouse moved)");
-       
+        rotationX += Input.GetAxis("Mouse X") * sensivity;
+        rotationY += Input.GetAxis("Mouse Y") * -1 * sensivity;
+        transform.localEulerAngles = new Vector3(rotationX, rotationY, 0);
     }
+
+
 
     // Update is called once per frame
     void Update()
     {
-        rotationX += Input.GetAxis("Mouse X");
-        rotationY += Input.GetAxis("Mouse Y") * -1;
-        transform.localEulerAngles = new Vector3(rotationX, rotationY, 0);
+       
     }
 
     void FixedUpdate()
