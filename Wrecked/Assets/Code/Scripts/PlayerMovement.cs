@@ -15,9 +15,8 @@ public class PlayerMovement : MonoBehaviour
 
     //public variables
     public float speed = 0;
-    public float sensivity = 10;
+    //public float sensivity = 10;
     
-
  
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,8 +37,8 @@ public class PlayerMovement : MonoBehaviour
     void OnLook(InputValue lookValue)
     {
         print("look is called! (mouse moved)");
-        rotationX += Input.GetAxis("Mouse X") * sensivity;
-        rotationY += Input.GetAxis("Mouse Y") * -1 * sensivity;
+       // rotationX += Input.GetAxis("Mouse X") * sensivity;
+       // rotationY += Input.GetAxis("Mouse Y") * -1 * sensivity;
         transform.localEulerAngles = new Vector3(rotationX, rotationY, 0);
     }
 
