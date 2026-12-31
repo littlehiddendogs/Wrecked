@@ -5,17 +5,16 @@ using UnityEngine.UIElements;
 
 public class PlayerMovement : MonoBehaviour
 {
-    //private variables
+    //variables
     private Rigidbody rb;
 
     private float movementX;
     private float movementY;
     private float rotationX;
     private float rotationY;
+    [SerializeField] private float speed = 0;
 
-    //public variables
-    public float speed = 0;
-    //public float sensivity = 10;
+    public float sensivity = 10;
     
  
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,11 +33,16 @@ public class PlayerMovement : MonoBehaviour
         movementY = movementVector.y;
     }
 
+    void onJump(InputValue jump)
+    {
+        print("Jump is called");
+    }
+
     void OnLook(InputValue lookValue)
     {
         print("look is called! (mouse moved)");
-       // rotationX += Input.GetAxis("Mouse X") * sensivity;
-       // rotationY += Input.GetAxis("Mouse Y") * -1 * sensivity;
+        rotationX += Input.GetAxis("Mouse X") * sensivity;
+        rotationY += Input.GetAxis("Mouse Y") * -1 * sensivity;
         transform.localEulerAngles = new Vector3(rotationX, rotationY, 0);
     }
 
@@ -52,6 +56,9 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+      
+
+
         Vector3 movement = new Vector3(movementX, 0.0f, movementY);
 
         rb.AddForce(movement * speed);
